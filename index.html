@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>smusic</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <hgroup><h1>smusic</h1><p>Cut audio, turn sound into MIDI, find the BPM. Everything runs in your browser.</p></hgroup>
+
+  <article>
+    <label id="drop"><input type="file" id="file" accept="audio/*">🎧 Drop a track here or click to browse</label>
+    <canvas id="wave" width="1000" height="160"></canvas>
+    <div class="grid">
+      <label>Start (s)<input type="number" id="start" step="0.01" min="0" value="0"></label>
+      <label>End (s)<input type="number" id="end" step="0.01" min="0" value="0"></label>
+      <label>Fade (s)<input type="number" id="fade" step="0.01" min="0" value="0"></label>
+    </div>
+    <label><input type="checkbox" id="norm" role="switch"> Normalize</label>
+    <div class="grid">
+      <button id="play" class="secondary">▶ Play selection</button>
+      <button id="cut">✂ Export WAV</button>
+      <button id="midi">♪ Sound → MIDI</button>
+      <button id="bpm" class="contrast">♥ Detect BPM</button>
+    </div>
+    <p id="big" class="hide"></p>
+    <canvas id="roll" class="hide" width="1000" height="140"></canvas>
+    <p id="msg" aria-live="polite">Drop in an audio file. Drag on the waveform to select.</p>
+  </article>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
